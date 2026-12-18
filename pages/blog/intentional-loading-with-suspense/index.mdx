@@ -1,0 +1,38 @@
+---
+title: "Intentional loading with Suspense"
+date: "2026-12-18"
+---
+
+import Demo from "../../../blog-post-assets/intentional-loading-with-suspense/demo";
+
+# Demo 1
+
+Simple nav with three pages, each loading data without Suspense. So blocking. And you can toggle network to slow and fast.
+
+<Demo name="blocking-nav" />
+
+# Demo 2
+
+To account for latency, you add Suspense.
+
+<Demo name="suspense-nav" />
+
+# Demo 3
+
+To reduce popcorning, React adds 300ms throttle to Suspense.
+
+<Demo name="throttled-nav" />
+
+# Demo 4
+
+But what about on fast conections?
+
+<Demo name="fast-nav" />
+
+# Demo 5: Prefetching
+
+<Demo name="prefetch-nav" />
+
+# Playground
+
+<Demo name="playground" />

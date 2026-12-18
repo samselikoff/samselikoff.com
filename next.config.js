@@ -19,6 +19,22 @@ module.exports = withMdxEnhanced({
       ],
     });
 
+    // Some blog post demos run on an experimental React build in their own
+    // root. Its packages need to resolve to each other, not the site's React.
+    config.plugins.push(
+      new options.webpack.NormalModuleReplacementPlugin(
+        /^react(-dom)?($|\/)/,
+        (resource) => {
+          if (/node_modules\/react(-dom)?-experimental\//.test(resource.context)) {
+            resource.request = resource.request.replace(
+              /^react(-dom)?/,
+              "$&-experimental"
+            );
+          }
+        }
+      )
+    );
+
     return config;
   },
 
